@@ -1,0 +1,9 @@
+{
+  "name": "kit",
+  "description": "Subagent model/effort presets, /kit:orchestrate, a usage statusline, Windows notifications, Context7 docs, and a session-start check that says what needs doing.",
+  "author": { "name": "Kagan Taylor" },
+  "homepage": "https://github.com/KaganTaylor/Claude-Dotfiles",
+  "repository": "https://github.com/KaganTaylor/Claude-Dotfiles",
+  "license": "MIT",
+  "keywords": ["subagents", "statusline", "orchestrator", "windows"]
+}

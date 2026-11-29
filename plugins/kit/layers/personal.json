@@ -1,0 +1,20 @@
+{
+  "_comment": "The owner's own preferences, applied on top of shared.json only where ~/.claude/kit/state.json says \"profile\": \"personal\" (install.ps1 -Profile personal). Same merge rule as shared.json.",
+  "model": "opus",
+  "effortLevel": "low",
+  "modelSettings.claude-opus-5-5": { "effortLevel": "high" },
+  "modelSettings.claude-sonnet-5-5": { "effortLevel": "low" },
+  "modelSettings.claude-haiku-5-5": { "effortLevel": "medium" },
+  "modelSettings.claude-fable-5-2": { "effortLevel": "high" },
+  "permissions.defaultMode": "auto",
+  "attribution": { "commit": "", "pr": "" },
+  "defaultShell": "powershell",
+  "enabledPlugins.frontend-design@anthropic-plugin-directory": true,
+  "awaySummaryEnabled": false,
+  "autoCompactEnabled": false,
+  "autoUpdatesChannel": "latest",
+  "theme": "auto",
+  "switchModelsOnFlag": false,
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true
+}

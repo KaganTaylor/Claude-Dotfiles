@@ -1,0 +1,11 @@
+{
+  "_comment": "Settings the kit manages for everyone. Keys are dotted paths into ~/.claude/settings.json. {{KIT_DIR}} is ~/.claude/kit with forward slashes. Merge rule (lib/kit.ps1): a key is only written when it is missing, or when this file changed it and you had not changed it yourself since.",
+  "statusLine": {
+    "type": "command",
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{{KIT_DIR}}/statusline.ps1\""
+  },
+  "extraKnownMarketplaces.claude-dotfiles": {
+    "source": { "source": "github", "repo": "KaganTaylor/Claude-Dotfiles" },
+    "autoUpdate": true
+  }
+}

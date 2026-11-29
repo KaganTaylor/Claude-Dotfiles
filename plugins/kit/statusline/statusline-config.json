@@ -1,0 +1,21 @@
+{
+  "folder": false,
+  "model": true,
+  "effort": true,
+  "context": {
+    "bar": true,
+    "tokens": true,
+    "percent": false
+  },
+  "session": {
+    "bar": true,
+    "percent": true,
+    "reset": true
+  },
+  "week": {
+    "bar": true,
+    "percent": true,
+    "reset": true
+  },
+  "layout": "dot"
+}
