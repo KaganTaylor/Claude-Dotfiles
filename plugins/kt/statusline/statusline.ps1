@@ -3,9 +3,9 @@
   Claude Code status line: Model | Folder | Context | Session | Weekly, with
   colored progress bars. Reads the hook JSON payload from stdin.
   Color theme is read from statusline-color.txt (next to this script);
-  change it with /kit:statusline-color. Falls back to "orange".
+  change it with /kt:statusline-color. Falls back to "orange".
   Which segments/fields are shown is read from statusline-config.json
-  (next to this script); change it with /kit:statusline-config.
+  (next to this script); change it with /kt:statusline-config.
 #>
 
 $ErrorActionPreference = "SilentlyContinue"

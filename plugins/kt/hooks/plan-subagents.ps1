@@ -4,6 +4,6 @@
 $raw = [Console]::In.ReadToEnd()
 try { $mode = ($raw | ConvertFrom-Json).permission_mode } catch { exit 0 }
 if ($mode -eq 'plan') {
-    Write-Output 'When writing a plan, write which subagents you will use for what task(s) into the plan, noting the model/effort level of each (use the kit:<model>-<effort> presets). Use the appropriate model/effort level for the assigned task(s), rather than spending tokens wastefully.'
+    Write-Output 'When writing a plan, write which subagents you will use for what task(s) into the plan, noting the model/effort level of each (use kt:<model>-<effort> presets). Use the appropriate model/effort level for the assigned task(s), rather than spending tokens wastefully.'
 }
 exit 0

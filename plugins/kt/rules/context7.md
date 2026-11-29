@@ -10,4 +10,4 @@ Steps:
 3. Call `query-docs` with that ID and a question scoped to one concept. For several distinct concepts, make one call per concept.
 4. Answer from the fetched docs.
 
-If no Context7 tools are available in this session, say so once in a short line (the kit plugin provides the server, so `/mcp` shows whether it failed to connect), then carry on with other sources. Context7 works without an account at a low rate limit; on HTTP 429, tell the user that a free key from context7.com raises it.
+If no Context7 tools are available in this session, say so once in a short line (the kt plugin provides the server, so `/mcp` shows whether it failed to connect), then carry on with other sources. Context7 works without an account at a low rate limit; on HTTP 429, tell the user that a free key from context7.com raises it.

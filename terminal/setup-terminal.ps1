@@ -7,7 +7,7 @@
   terminal/powershell-profile.ps1, dot-sourced from both PowerShell profiles), and
   Ctrl+Shift+T runs duplicateTab instead of newTab.
 #>
-param([string]$BackupDir = (Join-Path $HOME '.claude\kit\backups'))
+param([string]$BackupDir = (Join-Path $HOME '.claude\kt\backups'))
 
 $ErrorActionPreference = 'Stop'
 $Repo = Split-Path $PSScriptRoot -Parent

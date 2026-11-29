@@ -1,5 +1,5 @@
 {
-  "_comment": "The owner's own preferences, applied on top of shared.json only where ~/.claude/kit/state.json says \"profile\": \"personal\" (install.ps1 -Profile personal). Same merge rule as shared.json.",
+  "_comment": "The owner's own preferences, applied on top of shared.json only where ~/.claude/kt/state.json says \"profile\": \"personal\" (install.ps1 -Profile personal). Same merge rule as shared.json.",
   "model": "opus",
   "effortLevel": "low",
   "modelSettings.claude-opus-5-5": { "effortLevel": "high" },

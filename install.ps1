@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Installs the kit plugin for Claude Code on this Windows machine, or repairs it.
+  Installs the kt plugin for Claude Code on this Windows machine, or repairs it.
 
   Most people don't need a clone or this script: the two `claude plugin` commands in the
   README are enough, and the plugin keeps itself up to date. Use this script when you want it
@@ -12,7 +12,7 @@
                                       # layer, push reminders, and the terminal tweaks
   ./install.ps1 -Profile personal -NoTerminal
 
-  Safe to re-run. Everything it changes or removes is backed up to ~/.claude/kit/backups first.
+  Safe to re-run. Everything it changes or removes is backed up to ~/.claude/kt/backups first.
 #>
 param(
     [ValidateSet('shared', 'personal')][string]$Profile = 'shared',
@@ -22,7 +22,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-. (Join-Path $PSScriptRoot 'plugins\kit\lib\kit.ps1')
+. (Join-Path $PSScriptRoot 'plugins\kt\lib\kt.ps1')
 
 function Step([string]$t) { Write-Host "== $t ==" -ForegroundColor Cyan }
 function Fail([string]$t) { Write-Host $t -ForegroundColor Red; exit 1 }
@@ -38,7 +38,7 @@ function Invoke-Claude {
 # --- Requirements -------------------------------------------------------------------------
 Step 'Checking requirements'
 if ($env:OS -ne 'Windows_NT') {
-    Fail "This kit's hooks and statusline are Windows-only. On macOS/Linux you can still add the plugin for its skills and agents: see the README."
+    Fail "kt's hooks and statusline are Windows-only. On macOS/Linux you can still add the plugin for its skills and agents: see the README."
 }
 if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
     Fail "Claude Code ('claude') isn't on PATH. Install it from https://code.claude.com, open a new terminal, and run this again."
@@ -49,51 +49,51 @@ if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
 Write-Host '  Windows, claude and git found.'
 
 # --- Plugin ---------------------------------------------------------------------------------
-Step 'Installing the kit plugin'
+Step 'Installing the kt plugin'
 $mk = Invoke-Claude plugin marketplace list
-if ($mk.Out -notmatch [regex]::Escape($KitMarketplace)) {
+if ($mk.Out -notmatch [regex]::Escape($KtMarketplace)) {
     $r = Invoke-Claude plugin marketplace add $Source
     if ($r.Code -ne 0) { Fail "Couldn't add the marketplace from ${Source}:`n$($r.Out)" }
-    Write-Host "  Added marketplace $KitMarketplace ($Source)"
+    Write-Host "  Added marketplace $KtMarketplace ($Source)"
 } else {
-    $null = Invoke-Claude plugin marketplace update $KitMarketplace
-    Write-Host "  Marketplace $KitMarketplace already added (refreshed)"
+    $null = Invoke-Claude plugin marketplace update $KtMarketplace
+    Write-Host "  Marketplace $KtMarketplace already added (refreshed)"
 }
 $pl = Invoke-Claude plugin list
-if ($pl.Out -notmatch [regex]::Escape($KitPluginId)) {
-    $r = Invoke-Claude plugin install $KitPluginId --scope user
-    if ($r.Code -ne 0) { Fail "Couldn't install ${KitPluginId}:`n$($r.Out)" }
-    Write-Host "  Installed $KitPluginId"
+if ($pl.Out -notmatch [regex]::Escape($KtPluginId)) {
+    $r = Invoke-Claude plugin install $KtPluginId --scope user
+    if ($r.Code -ne 0) { Fail "Couldn't install ${KtPluginId}:`n$($r.Out)" }
+    Write-Host "  Installed $KtPluginId"
 } else {
-    $null = Invoke-Claude plugin update $KitPluginId
-    Write-Host "  $KitPluginId already installed (updated)"
+    $null = Invoke-Claude plugin update $KtPluginId
+    Write-Host "  $KtPluginId already installed (updated)"
 }
 
-$state = Get-KitState
+$state = Get-KtState
 $state.profile = $Profile
 $state.repo = if ($Profile -eq 'personal') { $PSScriptRoot } else { $state.repo }
-Save-KitState $state
+Save-KtState $state
 
 # --- Tidy an older copy-based setup -----------------------------------------------------
 Step 'Tidying files from the old copy-based setup'
-Sync-KitFiles   # carries statusline preferences over before anything is removed
+Sync-KtFiles   # carries statusline preferences over before anything is removed
 $leftovers = @()
 $changed = $false
-foreach ($rel in $KitOldItems) { if (Test-Path (Join-Path $KitClaudeDir $rel)) { $leftovers += $rel } }
-$backupRoot = Join-Path $KitDir ("backups\migration-" + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+foreach ($rel in $KtOldItems) { if (Test-Path (Join-Path $KtClaudeDir $rel)) { $leftovers += $rel } }
+$backupRoot = Join-Path $KtDir ("backups\migration-" + (Get-Date -Format 'yyyyMMdd-HHmmss'))
 foreach ($rel in $leftovers) {
-    $src = Join-Path $KitClaudeDir $rel
+    $src = Join-Path $KtClaudeDir $rel
     $dst = Join-Path $backupRoot $rel
     New-Item -ItemType Directory -Path (Split-Path $dst -Parent) -Force | Out-Null
     Copy-Item $src $dst -Recurse -Force
     Remove-Item $src -Recurse -Force
     Write-Host "  Moved $rel to the backup (the plugin provides it now)"
 }
-if (Test-Path $KitSettings) {
-    $settings = Read-KitJson $KitSettings
-    if (Test-KitObject $settings.hooks) {
+if (Test-Path $KtSettings) {
+    $settings = Read-KtJson $KtSettings
+    if (Test-KtObject $settings.hooks) {
         foreach ($event in @($settings.hooks.PSObject.Properties)) {
-            $kept = @($event.Value | Where-Object { (ConvertTo-KitJson $_ -Compact) -notmatch 'plan-subagents\.ps1|System\.Windows\.Forms|notify-(attention|stop)\.ps1' })
+            $kept = @($event.Value | Where-Object { (ConvertTo-KtJson $_ -Compact) -notmatch 'plan-subagents\.ps1|System\.Windows\.Forms|notify-(attention|stop)\.ps1' })
             if ($kept.Count -ne @($event.Value).Count) {
                 $changed = $true
                 if ($kept.Count) { $event.Value = $kept } else { $settings.hooks.PSObject.Properties.Remove($event.Name) }
@@ -102,15 +102,15 @@ if (Test-Path $KitSettings) {
         }
         if (-not @($settings.hooks.PSObject.Properties).Count) { $settings.PSObject.Properties.Remove('hooks') }
     }
-    $sl = Get-KitPath $settings 'statusLine.command'
+    $sl = Get-KtPath $settings 'statusLine.command'
     if ($sl.Found -and $sl.Value -match '\.claude/scripts/statusline\.ps1') {
         $settings.PSObject.Properties.Remove('statusLine')
         $changed = $true
         Write-Host '  Replaced the old statusline command'
     }
     if ($changed) {
-        $b = Backup-KitFile $KitSettings 'settings'
-        Write-KitText $KitSettings ((ConvertTo-KitJson $settings) + "`n")
+        $b = Backup-KtFile $KtSettings 'settings'
+        Write-KtText $KtSettings ((ConvertTo-KtJson $settings) + "`n")
         Write-Host "  settings.json backed up to $b"
     }
 }
@@ -118,8 +118,8 @@ if (-not $leftovers.Count -and -not $changed) { Write-Host '  Nothing to tidy.' 
 
 # --- Settings -------------------------------------------------------------------------------
 Step "Applying the $Profile settings"
-$merge = Invoke-KitMerge -State $state -Force:($Profile -eq 'personal')
-Save-KitState $state
+$merge = Invoke-KtMerge -State $state -Force:($Profile -eq 'personal')
+Save-KtState $state
 if ($merge.Error) { Fail $merge.Error }
 if ($merge.Changed.Count) { Write-Host "  Set: $($merge.Changed -join ', ')"; if ($merge.Backup) { Write-Host "  Backup: $($merge.Backup)" } }
 else { Write-Host '  Already up to date.' }
@@ -128,14 +128,14 @@ foreach ($k in $merge.Kept) { Write-Host "  Kept your own '$k'." -ForegroundColo
 # --- Terminal (owner's machines) ------------------------------------------------------------
 if ($Profile -eq 'personal' -and -not $NoTerminal) {
     Step 'Terminal tweaks'
-    & (Join-Path $PSScriptRoot 'terminal\setup-terminal.ps1') -BackupDir (Join-Path $KitDir 'backups')
+    & (Join-Path $PSScriptRoot 'terminal\setup-terminal.ps1') -BackupDir (Join-Path $KtDir 'backups')
 }
 
 Write-Host ''
-Write-Host 'Done. Restart Claude Code to load the plugin, then run /kit:doctor to check everything.' -ForegroundColor Green
+Write-Host 'Done. Restart Claude Code to load the plugin, then run /kt:doctor to check everything.' -ForegroundColor Green
 if ($Profile -eq 'personal') {
-    Write-Host "Edit the kit in $PSScriptRoot and share changes with: & '$PSScriptRoot\push.ps1'"
+    Write-Host "Edit kt in $PSScriptRoot and share changes with: & '$PSScriptRoot\push.ps1'"
 }
-if (-not (Get-KitPath (Read-KitJson $KitSettings) 'voice.enabled').Value) {
+if (-not (Get-KtPath (Read-KtJson $KtSettings) 'voice.enabled').Value) {
     Write-Host "Optional: speech-to-text (/voice) on this machine: & '$PSScriptRoot\enable-voice.ps1'"
 }

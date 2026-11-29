@@ -1,12 +1,12 @@
 {
   "name": "claude-dotfiles",
   "owner": { "name": "Kagan Taylor" },
-  "description": "A portable Claude Code setup: subagent presets, an orchestrator mode, a usage statusline, notifications and always-on rules.",
+  "description": "Kagan Taylor's Claude Code skills and plugins: subagent presets, an orchestrator mode, a usage statusline, notifications and always-on rules.",
   "plugins": [
     {
-      "name": "kit",
-      "source": "./plugins/kit",
-      "description": "Subagent model/effort presets, /kit:orchestrate, a usage statusline, Windows notifications, Context7 docs, and a session-start check that says what needs doing."
+      "name": "kt",
+      "source": "./plugins/kt",
+      "description": "Subagent model/effort presets, /kt:orchestrate, a usage statusline, Windows notifications, Context7 docs, and a session-start check that says what needs doing."
     }
   ]
 }

@@ -1,13 +1,13 @@
 ---
 name: statusline-config
-description: Add, remove or toggle items in the kit's statusline (folder, model, effort, bars, percentages, reset times, layout). Use when the user says "/kit:statusline-config", "hide the folder from my statusline", "add reset times back", "turn off the context bar", "use the two-line layout", or otherwise asks to change what the status line shows.
+description: Add, remove or toggle items in kt's statusline (folder, model, effort, bars, percentages, reset times, layout). Use when the user says "/kt:statusline-config", "hide the folder from my statusline", "add reset times back", "turn off the context bar", "use the two-line layout", or otherwise asks to change what the status line shows.
 ---
 
 # statusline-config
 
-Controls which segments and fields the kit's statusline renders, through
-`~/.claude/kit/statusline-config.json` (or `$CLAUDE_CONFIG_DIR/kit/` when that variable is
-set). The file belongs to the user: the kit never overwrites it.
+Controls which segments and fields kt's statusline renders, through
+`~/.claude/kt/statusline-config.json` (or `$CLAUDE_CONFIG_DIR/kt/` when that variable is
+set). The file belongs to the user: kt never overwrites it.
 
 ## Schema
 
