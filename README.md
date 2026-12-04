@@ -19,6 +19,36 @@ fail at every session start, so don't install it there.)
 | 📝 | **Plan reminder**: in plan mode, plans say which subagent does what | automatic |
 | 🩺 | **A setup check** at the start of each session that tells you, in one line, if anything needs doing | `/kt:doctor` for the full report |
 
+## Everything in this repo
+
+**Skills** (commands, as `/kt:<name>`)
+- `orchestrate`: delegates a big task to right-sized subagents and keeps the main context light
+- `init`: sets up a project's CLAUDE.md as a thin router to per-area docs
+- `doctor`: checks the kt setup on this machine and explains what needs doing
+- `statusline-color`: changes the accent color of the statusline's progress bars
+- `statusline-config`: adds, removes or toggles statusline items and layout
+
+**Hooks** (PowerShell, run automatically)
+- Session start: applies kt's settings, injects the always-on rules, and prints a one-line message only when something needs doing
+- Prompt submit: the plan reminder, so plans say which subagent does what
+- Notifications: a Windows notification when Claude is waiting for you or has finished
+
+**Always-on pieces**
+- Statusline: model and effort, context use, and 5-hour and weekly usage with reset times
+- Context7 MCP server and its rule, so library questions use current docs
+- Settings layers: `shared.json` (for everyone) and `personal.json` (the owner's preferences), merged without overwriting your own values
+
+**Scripts**
+- `install.ps1`: sets up the plugin from a clone, optionally with the personal profile
+- `push.ps1`: the owner's validate, commit, push and update-this-machine command
+- `enable-voice.ps1`: turns on speech-to-text (`/voice`) on one machine
+- `terminal/`: Windows Terminal and PowerShell profile tweaks (Ctrl+Shift+T opens in the current folder)
+
+**Repo files**
+- `.claude-plugin/marketplace.json`: the marketplace that publishes the plugin
+- `CLAUDE.md`: working rules for editing this repo
+- `LICENSE`: MIT
+
 ## Install
 
 ### Ask Claude to do it (easiest)
