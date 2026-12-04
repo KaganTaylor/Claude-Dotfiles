@@ -13,7 +13,6 @@ fail at every session start, so don't install it there.)
 |---|---|---|
 | 🧭 | **Orchestrator mode**: Claude delegates big tasks to right-sized subagents and keeps its own context light | `/kt:orchestrate <task>` |
 | 🗂️ | **Thin CLAUDE.md**: sets up a project's CLAUDE.md as a short router that points to per-area docs | `/kt:init` |
-| 🎚️ | **Subagent presets** for every model and effort (`kt:haiku-low` … `kt:opus-xhigh`, `kt:fable-high`), so the agent list shows what each subagent runs on | automatic |
 | 📊 | **Statusline**: model and effort, context use, and your 5-hour and weekly usage with reset times | automatic; `/kt:statusline-color blue`, `/kt:statusline-config hide the folder` |
 | 🔔 | **Windows notifications** when Claude is waiting for you or has finished | automatic |
 | 📚 | **Current library docs** through [Context7](https://context7.com), so answers about React, Prisma, etc. use today's docs | automatic |
@@ -128,7 +127,6 @@ cd Claude-Dotfiles
 plugins/kt/
   .claude-plugin/plugin.json      plugin manifest (no "version": every commit is an update)
   skills/                         orchestrate, init, doctor, statusline-color, statusline-config
-  agents/                         the 10 model/effort presets
   hooks/                          hooks.json, session-start (rules, setup, checks), notify, plan reminder
   rules/                          always-on instructions, injected at session start
   statusline/                     statusline.ps1 and its default color/layout

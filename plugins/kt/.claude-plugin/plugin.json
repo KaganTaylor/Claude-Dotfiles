@@ -1,6 +1,6 @@
 {
   "name": "kt",
-  "description": "Kagan Taylor's Claude Code skills: subagent model/effort presets, /kt:orchestrate, a usage statusline, Windows notifications, Context7 docs, and a session-start check that says what needs doing.",
+  "description": "Kagan Taylor's Claude Code skills: /kt:orchestrate, a usage statusline, Windows notifications, Context7 docs, and a session-start check that says what needs doing.",
   "author": { "name": "Kagan Taylor" },
   "homepage": "https://github.com/KaganTaylor/Claude-Dotfiles",
   "repository": "https://github.com/KaganTaylor/Claude-Dotfiles",

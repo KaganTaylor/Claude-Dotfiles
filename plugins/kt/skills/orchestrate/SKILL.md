@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # orchestrate
 
-Act as an orchestrator and assign tasks to subagents, keeping your own context light for reporting and iterating with the user. When assigning tasks to subagents, use the appropriate model/effort preset for the task (`kt:haiku-low` … `kt:fable-high`), rather than spending tokens wastefully.
+Act as an orchestrator and assign tasks to subagents, keeping your own context light for reporting and iterating with the user. When assigning tasks to subagents, pass the appropriate `model` and `effort` for the task, rather than spending tokens wastefully.
 
 When writing a plan, write which subagents you will use for what task(s) into the plan, noting the model/effort level of each.
 
