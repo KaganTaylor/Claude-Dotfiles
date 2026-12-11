@@ -284,6 +284,7 @@ function Get-KtUnshared($State) {
         foreach ($item in Get-ChildItem $dir -Force) {
             $rel = "$group/$($item.Name)"
             if ($KtOldItems -contains $rel) { continue }
+            if ($item.Name.StartsWith('.')) { continue }   # .trash and other hidden folders aren't skills
             if ($ignore -contains $item.Name -or $ignore -contains $rel) { continue }
             if ($group -eq 'skills' -and -not $item.PSIsContainer) { continue }
             $out += $rel
